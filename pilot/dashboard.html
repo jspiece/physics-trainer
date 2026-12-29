@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MMS — Dashboard preview</title><link rel="stylesheet" href="dashboard.css"><script type="module" src="dashboard.mjs"></script></head>
+<body><header><a class="wordmark" href="./">MMS <span>SCIENCE TRAINERS</span></a><nav><a href="./">AS practice pilot</a><a href="../">Classroom version</a></nav></header>
+<main><div class="intro"><div><p class="eyebrow">TEACHING WORKSPACE · PREVIEW</p><h1>A clearer view of practice.</h1><p class="lede">Explore the dashboard with fictional learners, or inspect practice saved in this browser.</p></div><span class="tag">Local pilot · v0.1</span></div>
+<aside class="notice"><strong>This is a public demonstration, without school authentication.</strong> It does not retrieve student data or connect to SharePoint. Filters demonstrate the interface; they do not enforce permissions.</aside>
+<section class="filters" aria-label="Dashboard filters">
+<label>Data source<select id="source"><option value="demo">Fictional demo class</option><option value="local">My pilot practice on this browser</option></select></label>
+<label>Trainer<select id="application"><option value="all">Both trainers</option><option value="as-physics">AS Physics · 9702</option><option value="igcse-science">IGCSE Science · 0654</option></select></label>
+<label>Learner<select id="learner"><option value="all">All fictional learners</option></select></label>
+<label>Chapter<select id="chapter"><option value="all">All chapters</option></select></label>
+</section><p id="status" role="status" aria-live="polite"></p>
+<section class="metrics" aria-label="Overview">
+<article><p>MCQ answers</p><strong id="mcqCount">—</strong><small>Automatically corrected in the trainer</small></article>
+<article><p>MCQ accuracy</p><strong id="mcqAccuracy">—</strong><small id="mcqDetail"></small></article>
+<article><p>Structured self-assessments</p><strong id="selfCount">—</strong><small>Latest assessment per question and session</small></article>
+<article><p>Self-reported marks</p><strong id="selfMarks">—</strong><small>Declared by the learner · not teacher grades</small></article>
+</section>
+<div class="panels"><section class="panel"><h2>Chapter overview</h2><p>Multi-chapter answers contribute to each chapter shown.</p><div class="table-scroll"><table><thead><tr><th>Trainer / chapter</th><th>MCQ correct / answered</th><th>Self-reported marks</th></tr></thead><tbody id="chapters"></tbody></table></div></section>
+<section class="panel"><h2>Questions to revisit</h2><p>Ranked by incorrect MCQ attempts, within the selected filters.</p><div class="table-scroll"><table><thead><tr><th>Question</th><th>Incorrect / answered</th></tr></thead><tbody id="revisit"></tbody></table></div></section></div>
+<section class="panel"><h2>Recent activity</h2><p>Fictional question IDs are examples, not Cambridge paper references.</p><div class="table-scroll"><table><thead><tr><th>Date</th><th>Learner</th><th>Trainer</th><th>Question</th><th>Assessment</th><th>Score</th></tr></thead><tbody id="activity"></tbody></table></div></section>
+<footer>Next milestone: validate identity and permissions with two school test accounts. No real student data belongs in this demo.</footer>
+</main></body></html>
